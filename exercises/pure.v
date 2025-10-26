@@ -51,9 +51,10 @@ Qed.
   ["%_"]. This adds the proposition to the non-spatial context as a Coq
   proposition.
 *)
+(*MY COMMENT: the way ["%_"] works seems to make use of some completeness result for iris*)
 Lemma eq_elm {A} (P : A → iProp Σ) (x y : A) : ⌜x = y⌝ -∗ P x -∗ P y.
 Proof.
-  iIntros "%Heq HP".
+  iIntros "%Heq HP". 
   rewrite -Heq.
   iApply "HP".
 Qed.
@@ -121,11 +122,14 @@ Qed.
 Lemma pure_adj1 (φ : Prop) : φ → ⊢ ⌜φ⌝.
 Proof.
   (* exercise *)
-Admitted.
+  intros H. iPureIntro. apply H.
+Qed.
 
 Lemma pure_adj2 (P : iProp Σ) : ⌜⊢ P⌝ -∗ P.
 Proof.
   (* exercise *)
-Admitted.
+  iIntros "%H". exact. (* MY QUESTION: This works but idk why 'exact H' doesn't work
+                          Also solution is different and I don't understand it*)
+Qed.
 
 End proofs.
